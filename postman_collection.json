@@ -1,0 +1,196 @@
+{
+  "info": {
+    "name": "Local Events Finder API",
+    "_postman_id": "b1e6c2d3-1234-4cde-9abc-001122334455",
+    "description": "Postman collection for testing Local Events Finder API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "user_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice\",\n  \"town\": \"Munich\",\n  \"preferences\": [\"concert\", \"theatre\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "Get Users",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/users?user_id={{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["users"],
+              "query": [
+                { "key": "user_id", "value": "{{user_id}}" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Updated\",\n  \"town\": \"Berlin\",\n  \"preferences\": [\"concert\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users?user_id={{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["users"],
+              "query": [
+                { "key": "user_id", "value": "{{user_id}}" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/users?user_id={{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["users"],
+              "query": [
+                { "key": "user_id", "value": "{{user_id}}" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Recommendations",
+      "item": [
+        {
+          "name": "Get Recommendations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/recommendations",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "recommendations"]
+            }
+          }
+        },
+        {
+          "name": "Get Recommendations (Refresh)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/recommendations?refresh=true",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "recommendations"],
+              "query": [
+                { "key": "refresh", "value": "true" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cache",
+      "item": [
+        {
+          "name": "Get Cache",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/cache",
+              "host": ["{{base_url}}"],
+              "path": ["cache"]
+            }
+          }
+        },
+        {
+          "name": "Clear Cache",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/cache",
+              "host": ["{{base_url}}"],
+              "path": ["cache"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Meta",
+      "item": [
+        {
+          "name": "Get Categories",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/categories",
+              "host": ["{{base_url}}"],
+              "path": ["categories"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Debug",
+      "item": [
+        {
+          "name": "Debug Ticketmaster",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/debug/ticketmaster?town=Munich&category=concert",
+              "host": ["{{base_url}}"],
+              "path": ["debug", "ticketmaster"],
+              "query": [
+                { "key": "town", "value": "Munich" },
+                { "key": "category", "value": "concert" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
